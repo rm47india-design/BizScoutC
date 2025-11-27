@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizScout - Business Alerts Done Right</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    
+    <!-- VARIANT C: APPLE/JOBS STYLE OVERRIDES -->
+    <style>
+        /* Maximum white space and simplicity */
+        body {
+            background-color: #fafafa;
+        }
+        
+        /* Cleaner header */
+        header {
+            background-color: #ffffff !important;
+            border-bottom: 1px solid #e5e5e5;
+            box-shadow: none !important;
+            padding: 1.5rem 0 !important;
+        }
+        
+        header h1 {
+            color: #1d1d1f !important;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        
+        /* Hero - brutally simple */
+        .hero-section {
+            background-color: transparent !important;
+            box-shadow: none !important;
+            padding: 60px 0 40px 0 !important;
+        }
+        
+        .hero-section h2 {
+            font-size: 3rem;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        
+        .hero-subheadline {
+            font-size: 1.4rem;
+            color: #6e6e73;
+            max-width: 600px;
+            margin: 0 auto 15px auto;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+        
+        .hero-offer {
+            font-size: 1.1rem;
+            color: #06c;
+            margin-top: 25px;
+            font-weight: 500;
+        }
+        
+        /* Pricing tiers - pure white, minimal */
+        .tier {
+            background-color: #ffffff !important;
+            border: 1px solid #d2d2d7 !important;
+            border-radius: 18px !important;
+            padding: 30px 20px !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04) !important;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .tier:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+            border-color: #06c !important;
+        }
+        
+        .tier h5 {
+            color: #1d1d1f;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .tier-features li {
+            font-size: 0.95rem;
+            color: #6e6e73;
+        }
+        
+        .tier input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .tier input[type="radio"]:checked + .tier-content {
+            border: 3px solid #06c;
+            box-shadow: 0 4px 20px rgba(0, 102, 204, 0.2);
+        }
+        
+        .tier-content {
+            border: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+        
+        /* Form - Apple minimalism */
+        .signup-section {
+            background-color: transparent !important;
+            padding: 40px 20px 80px 20px !important;
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        label {
+            font-size: 1.1rem;
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+        
+        input[type="email"],
+        input[type="text"] {
+            padding: 14px 16px;
+            font-size: 1.05rem;
+            border: 1px solid #d2d2d7;
+            border-radius: 12px;
+            background-color: #ffffff;
+        }
+        
+        input:focus {
+            border-color: #06c !important;
+            box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1) !important;
+        }
+        
+        /* CTA - Apple blue */
+        button[type="submit"] {
+            background-color: #06c !important;
+            border-radius: 12px !important;
+            padding: 16px 32px !important;
+            font-size: 1.1rem !important;
+            font-weight: 600 !important;
+            margin-top: 40px !important;
+            letter-spacing: -0.3px;
+        }
+        
+        button[type="submit"]:hover {
+            background-color: #0077ED !important;
+        }
+        
+        /* Footer - minimal */
+        footer {
+            background-color: #f5f5f7 !important;
+            border-top: 1px solid #d2d2d7;
+            color: #6e6e73 !important;
+        }
+        
+        .plan-selector-label {
+            font-size: 1.1rem;
+            color: #1d1d1f;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>BizScout</h1>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO: Brutal simplicity -->
+        <section class="hero-section">
+            <div class="container">
+                <h2>Business Alerts. Done Right.</h2>
+                <div class="image-box" style="padding-top: 20px; margin-bottom: 30px;">
+                        <img src="images/FocusFind.png" alt="Frustrated man sifting through listings">
+                </div>
+                <h3>Pick your industries. Get alerts. That's it.</h3>
+                <p class="hero-offer">6 months free. No card required.</p>
+            </div>
+        </section>
+
+        <!-- FORM: Only 3 fields (Jobs would cut everything unnecessary) -->
+        <section class="signup-section">
+            <div class="container" style="margin-top: -60px ;">
+                <form id="betaSignupForm">
+                    
+                    <!-- 1. EMAIL -->
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+
+                    <!-- 2. CLICKABLE PRICING TIERS -->
+                    <label class="plan-selector-label">Choose your plan</label>
+                    <div class="pricing-grid pricing-tier-selection">
+                        <label class="tier">
+                            <input type="radio" name="pricingTier" value="Solo" required>
+                            <div class="tier-content">
+                                <h5>Solo</h5>
+                                <ul class="tier-features">
+                                    <li>$9.99/month</li>
+                                    <li>2 NAICS codes</li>
+                                    <li>Daily updates</li>
+                                </ul>
+                            </div>
+                        </label>
+                        
+                        <label class="tier">
+                            <input type="radio" name="pricingTier" value="Active" required>
+                            <div class="tier-content">
+                                <h5>Active</h5>
+                                <ul class="tier-features">
+                                    <li>$19.99/month</li>
+                                    <li>8 NAICS codes</li>
+                                    <li>Updates 2x daily</li>
+                                </ul>
+                            </div>
+                        </label>
+                        
+                        <label class="tier">
+                            <input type="radio" name="pricingTier" value="Professional" required>
+                            <div class="tier-content">
+                                <h5>Professional</h5>
+                                <ul class="tier-features">
+                                    <li>$39.99/month</li>
+                                    <li>Unlimited codes</li>
+                                    <li>Daily updates</li>
+                                </ul>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="error-message" id="pricingTierError"></div>
+
+                    <!-- 3. INDUSTRIES -->
+                    <div class="form-group">
+                        <label for="naicsInterest">Target Industries</label>
+                        <input type="text" id="naicsInterest" name="naicsInterest" placeholder="HVAC, Car Washes, SaaS" required>
+                        <div class="error-message" id="naicsInterestError"></div>
+                    </div>
+
+                    <!-- HIDDEN FIELDS -->
+                    <input type="hidden" id="utm_source" name="utm_source">
+                    <input type="hidden" id="utm_medium" name="utm_medium">
+                    <input type="hidden" id="utm_campaign" name="utm_campaign">
+                    <input type="hidden" id="utm_content" name="utm_content">
+                    <input type="hidden" id="variant" name="variant" value="C">
+                    
+                    <!-- Set default values for removed fields so form still submits -->
+                    <input type="hidden" name="userRole" value="Not collected">
+                    <input type="hidden" name="sourceChannel" value="Not collected">
+
+                    <button type="submit">Get Started</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 BizScout. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
